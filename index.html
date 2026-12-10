@@ -138,6 +138,7 @@ main.wrap{box-sizing:content-box}
 .cal i{font-size:11px!important}
 @media(max-width:700px){.att{grid-template-columns:minmax(0,1fr)}.att>.cal{grid-column:1;grid-row:auto;width:100%;max-width:280px}}
 @media(prefers-reduced-motion:no-preference){.t:hover{transform:translateY(-2px)}}
+.cpb{margin:18px auto 8px;max-width:680px;padding:10px 10px 8px;border-radius:16px;background:#fff;border:1px solid var(--band);text-align:center}.cpb[hidden]{display:none}.cpt{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--acc)}.cpw{overflow:hidden;border-radius:10px}.cpw iframe{width:100%!important;max-width:100%!important;display:block}.cpb small{display:block;margin-top:6px;font-size:11px;color:#9a8a90}
 </style>
 </head>
 <body>
@@ -189,10 +190,18 @@ main.wrap{box-sizing:content-box}
 <p class="count" id="count"></p>
 <section class="grid" id="grid" aria-live="polite"></section>
 <p class="note">사이트 정보는 2026년 12월 기준 공개된 체험단 정리 글과 받은 100선 리스트를 합쳐 정리했어요. "종합"은 아직 분야를 확인하지 못한 곳이에요. 주소나 운영 방식이 바뀌었을 수 있으니 처음 방문할 때 한 번 확인해 주세요. 즐겨찾기와 오늘 확인 체크는 이 브라우저에만 저장돼요. "초보 추천"은 일 방문자 100명 이하 블로그도 선정이 잘 된다고 알려진 곳이에요. "SNS 없이"는 블로그·인스타 없이 쇼핑몰 구매평 등으로 참여할 수 있는 캠페인이 있는 곳이에요.</p>
+<section class="cpb" id="cpb"><p class="cpt">오늘의 쿠팡 추천</p>
+<div class="cpw"><script src="https://ads-partners.coupang.com/g.js"></script>
+<script>
+try{new PartnersCoupang.G({"id":550851,"trackingCode":"AF9029071","subId":null,"template":"carousel","width":"680","height":"140"});}catch(e){}
+</script></div>
+<small>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small></section>
+<script>setTimeout(function(){var b=document.getElementById("cpb");if(b&&!b.querySelector("iframe"))b.hidden=true},4000)</script>
 </main>
 <script>
 {
 const S=[
+{id:"x56",n:"네이버 브랜드커넥트",u:"https://brandconnect.naver.com/",c:["제품","뷰티","맛집","여행"],ch:["블로그"],d:"네이버 공식 체험·협찬. 접속 후 '캠페인 제휴' 메뉴에서 모집 중인 체험단을 볼 수 있어요. 네이버 인플루언서 승인이 필요해요.",e:false,ty:"site"},
 {id:"revu",n:"레뷰",u:"https://www.revu.net",c:["맛집","뷰티","제품","여행"],ch:["블로그","인스타","유튜브"],d:"국내 대표 체험단 플랫폼. 캠페인 수가 많고 분야가 넓어요.",e:false},
 {id:"reviewnote",n:"리뷰노트",u:"https://www.reviewnote.co.kr",c:["맛집","제품","뷰티"],ch:["블로그","인스타"],d:"캠페인이 매우 많고 선정 확률이 괜찮은 편. 앱도 있어요.",e:true},
 {id:"gangnam",n:"강남맛집",u:"https://xn--939au0g4vj8sq.net",c:["맛집"],ch:["블로그"],d:"방문형 맛집 체험단 위주. 전국 지역 캠페인이 꾸준히 올라와요.",e:true},
@@ -272,7 +281,6 @@ const S=[
 {id:"x53",n:"블로그주민센터",u:"https://www.from-blog.com/",c:["제품"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x54",n:"코리아체험단",u:"https://blog.naver.com/passional90",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x55",n:"모두모여체험단",u:"https://modootogether.com/",c:["맛집", "뷰티", "제품", "여행"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x56",n:"브랜드커넥트",u:"https://brandconnect.naver.com/about",c:["제품"],ch:["블로그"],d:"네이버 공식 브랜드 협찬·제휴 플랫폼.",e:false,ty:"site"},
 {id:"x57",n:"미즈넷",u:"https://cafe.naver.com/miznett",c:["종합"],ch:["블로그"],d:"네이버 카페에서 모집해요. 카페 가입이 필요할 수 있어요.",e:false,ty:"cafe"},
 {id:"chvu",n:"체험뷰",u:"https://chvu.co.kr/campaign",c:["종합"],ch:["블로그"],d:"지역·매장·제품으로 캠페인을 검색할 수 있어요.",e:false,ty:"site"},
 {id:"x59",n:"하이뷰",u:"https://hivu.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
@@ -299,7 +307,7 @@ const S=[
 ];
 const CATS=["전체","맛집","제품","뷰티","여행","종합","모아보기"],CHS=["전체","블로그","인스타","유튜브","SNS 없이"];
 const RS={revu:k=>"https://www.revu.net/search?keyword="+k,reviewnote:k=>"https://www.reviewnote.co.kr/campaigns?search="+k,gangnam:k=>"https://xn--939au0g4vj8sq.net/cp/?stx="+k,dinnerq:k=>"https://dinnerqueen.net/taste?query="+k,seoulouba:k=>"https://www.seoulouba.co.kr/campaign/?q="+k,chvu:k=>"https://chvu.co.kr/campaign?q="+k,ringble:k=>"https://www.ringble.co.kr/all_search.php?action=search&search_word="+k,mrblog:k=>"https://www.mrblog.net/campaigns/search?query="+k,x55:k=>"https://modootogether.com/search.php?keyword="+k,storyn:k=>"https://www.storyn.kr/review_search_list.php?keyword="+k,"4blog":k=>"https://4blog.net/?search="+k,cometoplay:k=>"https://www.cometoplay.kr/search.php?keyword="+k,tble:k=>"https://www.tble.kr/?keyword="+k,gaboja:k=>"https://www.xn--o39a04kpnjo4k9hgflp.com/cmp/?stx="+k};
-const ATS=[["x55","https://modootogether.com/attendance.php"],["x44","https://reviewus.co.kr/attendance2.php"],["x64","https://meta-chehumdan.com/attendance.php"],["x67","https://www.reviewwave.kr/attendance.php"],["x17","https://chehumdan.com/calendar_view.php"]];
+const ATS=[["x55","https://modootogether.com/attendance.php"],["x44","https://reviewus.co.kr/attendance2.php"],["x64","https://meta-chehumdan.com/attendance.php"],["x67","https://www.reviewwave.kr/attendance.php"],["x17","https://chehumdan.com/calendar_view.php"],["revu","https://www.revu.net/event"],["ringble","https://www.ringble.co.kr/"]];
 const HOME=["hotble","reviewplace","cherrypl"];
 const CK={"맛집":"k1","제품":"k2","뷰티":"k3","여행":"k5","종합":"k6","모아보기":"k4"},HK={"블로그":"k4","인스타":"k3","유튜브":"k2","SNS 없이":"k5"};const kc=i=>"k"+(i%6+1);
 const REG=["강남","홍대","성수","잠실","부산","대구","인천","수원","대전","광주","제주"];
