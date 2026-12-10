@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>체험단 모아보기</title>
 <meta name="claude:search" content="한국 블로그·인스타 체험단 사이트를 한곳에 모은 디렉터리 앱. 맛집, 뷰티, 배송 제품 등 지역을 입력하면 여러 체험단 사이트의 그 지역 모집 목록으로 바로 가고, 모집 있음·없음을 기록하면 다음 검색 때 있던 곳이 먼저 뜨고, 매일 출석 체크로 달력에 도장과 연속 출석 배지를 모으고, 출석 체크가 있는 체험단 사이트로 바로 가고, 분야와 채널, SNS 없이 가능한 곳으로 거르고, 바로가기 버튼으로 사이트에 들어가고, 이름으로 검색하고, 즐겨찾기와 오늘 확인한 사이트를 체크할 수 있다. 티켓 모양 카드가 줄지어 있는 파스텔 핑크 화면. 체험단 사이트 모음, 리뷰어 링크 모음집.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffd9e6">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="미소체험단">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +20,7 @@
    COLOUR pastel pink band, blush white ground, plum ink, rose accent, mint for "checked"
    TYPE Black Han Sans titles + Gowun Dodum text
    LAYOUT band with title, tally and search; filters row; ticket grid (3 cols laptop, 2 at 720, 1 on phone) */
-:root{color-scheme:light dark;--bg:light-dark(#fff7fa,#22161b);--ink:light-dark(#3b2430,#f8e8ef);--soft:light-dark(#8a6474,#c9a9b7);--band:light-dark(#ffd9e6,#4a2836);--acc:light-dark(#d9577f,#f28fb0);--onacc:light-dark(#ffffff,#2a141d);--card:light-dark(#ffffff,#2d1d24);--line:light-dark(#f6d3df,#4d3440);--mint:light-dark(#2e9d7c,#6fd3b2);--chip:light-dark(#ffeaf1,#3a2530);--pane:light-dark(#ffffff,#2d1d24)}
+:root{color-scheme:light dark;--bg:light-dark(#fff7fa,#22161b);--ink:light-dark(#3b2430,#f8e8ef);--soft:light-dark(#8a6474,#c9a9b7);--band:light-dark(#ffd9e6,#4a2836);--acc:light-dark(#d9577f,#f28fb0);--onacc:light-dark(#ffffff,#2a141d);--card:light-dark(#ffffff,#2d1d24);--line:light-dark(#f6d3df,#4d3440);--mint:light-dark(#2e9d7c,#6fd3b2);--chip:light-dark(#ffeaf1,#3a2530);--pane:light-dark(#ffffff,#2d1d24);--p1:light-dark(#ffd3e2,#6b3048);--p2:light-dark(#ffe0cc,#6b4030);--p3:light-dark(#e6dcff,#463a6e);--p4:light-dark(#d4f2e4,#2d5a48);--p5:light-dark(#d6e9ff,#2f4a6b);--p6:light-dark(#fff1c2,#5e5126);--pi:light-dark(#3b2430,#fbeef3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -122,6 +128,15 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1
 .as a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:15px;border:1px solid var(--line)}
 .as a.dn{background:var(--mint);color:var(--onacc);border-color:var(--mint)}
 .tg.bad{background:var(--soft);color:var(--onacc)}
+main.wrap{box-sizing:content-box}
+.k1{background:var(--p1)!important;color:var(--pi)!important}.k2{background:var(--p2)!important;color:var(--pi)!important}.k3{background:var(--p3)!important;color:var(--pi)!important}.k4{background:var(--p4)!important;color:var(--pi)!important}.k5{background:var(--p5)!important;color:var(--pi)!important}.k6{background:var(--p6)!important;color:var(--pi)!important}
+.att{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:start}
+.att>.atth,.att>.attstat,.att>.ah,.att>.ap,.att>.as,.att>.badges{grid-column:1}
+.att>.cal{grid-column:2;grid-row:1/span 6;width:252px}
+.cal{gap:3px!important}
+.cal span{font-size:12px!important}
+.cal i{font-size:11px!important}
+@media(max-width:700px){.att{grid-template-columns:minmax(0,1fr)}.att>.cal{grid-column:1;grid-row:auto;width:100%;max-width:280px}}
 @media(prefers-reduced-motion:no-preference){.t:hover{transform:translateY(-2px)}}
 </style>
 </head>
@@ -203,80 +218,80 @@ const S=[
 {id:"gaboja",n:"가보자 체험단",u:"https://www.xn--o39a04kpnjo4k9hgflp.com",c:["맛집"],ch:["블로그"],d:"방문형 체험단. 방문자 적은 블로그도 선정이 잘 돼요.",e:true},
 {id:"blogexp",n:"블로그원정대",u:"https://xn--2i0bl9gt7ekxgr7lzzb.com",c:["제품","맛집"],ch:["블로그","SNS 없이"],ns:"구매평 캠페인은 블로그 없이 참여 가능",d:"블로그·구매평 캠페인. 소규모라 경쟁이 적어요.",e:true},
 {id:"inflexer",n:"인플렉서",u:"https://inflexer.net",c:["모아보기"],ch:["블로그","인스타"],d:"여러 체험단 캠페인을 키워드로 검색. 지역, 방문·배송·기자단으로 거르고 포인트나 마감순 정렬. 가입 없이 검색돼요.",e:false},
-{id:"x0",n:"공팔리터",u:"https://www.08liter.com/try",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x1",n:"리얼리뷰",u:"https://www.real-review.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x0",n:"공팔리터",u:"https://www.08liter.com/",c:["뷰티", "제품"],ch:["블로그"],d:"리뷰를 쓰면 리워드를 주는 뷰티·제품 리뷰 플랫폼.",e:false,ty:"site"},
+{id:"x1",n:"리얼리뷰",u:"https://www.real-review.kr/",c:["제품", "맛집", "뷰티"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x2",n:"리얼뷰",u:"https://www.realview.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x3",n:"마블의체험단",u:"https://blog.naver.com/master-blog",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x4",n:"사블랑카페",u:"https://cafe.naver.com/blogdesignup",c:["종합"],ch:["블로그"],d:"네이버 카페에서 모집해요. 카페 가입이 필요할 수 있어요.",e:false,ty:"cafe"},
 {id:"x5",n:"잠자리체험단",u:"https://www.alljam.co.kr/experiences",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x6",n:"파크론",u:"https://parklon.adlabs.co.kr/parklon-recruitment",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x7",n:"인켓팅",u:"https://www.inketing.co.kr/home/influencer",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x8",n:"파우더룸",u:"https://www.powderroom.co.kr/home/today/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x6",n:"파크론",u:"https://parklon.adlabs.co.kr/parklon-recruitment",c:["제품"],ch:["블로그"],d:"매트·유아용품 브랜드 파크론의 자체 체험단 모집.",e:false,ty:"site"},
+{id:"x7",n:"인켓팅",u:"https://www.inketing.co.kr/home/influencer",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
+{id:"x8",n:"파우더룸",u:"https://www.powderroom.co.kr/",c:["뷰티"],ch:["블로그"],d:"뷰티 커뮤니티 겸 체험단.",e:false,ty:"site"},
 {id:"x9",n:"암행어사",u:"https://blog.naver.com/ybcompany12",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x10",n:"포포몬",u:"https://popomon.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x11",n:"클라우드리뷰",u:"https://www.cloudreview.co.kr/",c:["종합"],ch:["블로그"],d:"배송형 제품 체험단. 방문자 적은 블로그도 선정이 잘 된대요.",e:false,ty:"site"},
+{id:"x10",n:"포포몬",u:"https://popomon.com/",c:["맛집", "제품", "여행"],ch:["블로그","SNS 없이"],ns:"구매평 캠페인도 있어요",d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x11",n:"클라우드리뷰",u:"https://www.cloudreview.co.kr/",c:["제품", "뷰티"],ch:["블로그","SNS 없이"],ns:"구매평 캠페인이 많아요",d:"배송형 제품 체험단. 방문자 적은 블로그도 선정이 잘 된대요.",e:false,ty:"site"},
 {id:"x12",n:"펍스테이션",u:"https://pubstation.co.kr/",c:["제품"],ch:["블로그"],d:"책 서평단·도서 체험단 플랫폼.",e:false,ty:"site"},
 {id:"x13",n:"파인애플",u:"https://www.fineadple.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트. 앱도 있어요.",e:false,ty:"app"},
 {id:"x14",n:"블랙바나나",u:"http://blackbana.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x15",n:"제주리뷰",u:"https://cafe.naver.com/jejudoreview",c:["여행","맛집"],ch:["블로그"],d:"제주 지역 체험단을 네이버 카페에서 모집해요. 카페 가입이 필요할 수 있어요.",e:false,ty:"cafe"},
 {id:"x16",n:"찐리뷰체험단",u:"https://blog.naver.com/injejuss",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x17",n:"체험단닷컴",u:"https://chehumdan.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x17",n:"체험단닷컴",u:"https://chehumdan.com/",c:["뷰티"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x18",n:"우리오늘만나",u:"https://blog.naver.com/mmk4326",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x19",n:"원블",u:"http://wenxiblog.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x20",n:"웨일뷰",u:"https://whaleview.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
-{id:"x21",n:"아싸뷰",u:"https://assaview.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x21",n:"아싸뷰",u:"https://assaview.co.kr/",c:["제품", "뷰티"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x22",n:"꾸러기체험단",u:"https://blog.naver.com/srhmonkey",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x23",n:"꿀맛체험단",u:"https://blog.naver.com/nalmedia1",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
+{id:"x23",n:"꿀맛체험단",u:"https://blog.naver.com/nalmedia1",c:["맛집"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x24",n:"나무체험단",u:"https://blog.naver.com/lounge23",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x25",n:"놀라운체험단",u:"https://blog.naver.com/nollauncompany",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x26",n:"라이프체험단",u:"https://blog.naver.com/life_blog",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x27",n:"디노단체험단",u:"https://dinodan.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x27",n:"디노단체험단",u:"https://dinodan.co.kr/",c:["맛집"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x28",n:"다르다체험단",u:"https://blog.naver.com/dardamarketing",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x29",n:"리뷰나비",u:"https://reviewnavi.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x29",n:"리뷰나비",u:"https://reviewnavi.kr/",c:["뷰티"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x30",n:"더리뷰",u:"https://www.더리뷰.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x31",n:"휴먼체험단",u:"https://blog.naver.com/humanand962",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x32",n:"달콤체험단",u:"https://cafe.naver.com/daldalreview",c:["종합"],ch:["블로그"],d:"네이버 카페에서 모집해요. 카페 가입이 필요할 수 있어요.",e:false,ty:"cafe"},
-{id:"x33",n:"데일리뷰",u:"https://www.dailyview.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x33",n:"데일리뷰",u:"https://www.dailyview.kr/",c:["맛집", "제품"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x34",n:"드루와체험단",u:"https://blog.naver.com/moa_2018",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x35",n:"리뷰메이커",u:"https://reviewmaker.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x36",n:"똑똑체험단",u:"https://ddok.co.kr/",c:["제품"],ch:["블로그","유튜브","SNS 없이"],ns:"구매평 체험단이 있어요",d:"구매평·블로그·유튜브 체험단.",e:false,ty:"site"},
 {id:"x37",n:"리뷰의만족",u:"https://blog.naver.com/dlwornsla12345",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x38",n:"리뷰의민족",u:"https://remin.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x39",n:"리뷰진",u:"https://reviewjin.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x38",n:"리뷰의민족",u:"https://remin.co.kr/",c:["제품", "여행", "맛집"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x39",n:"리뷰진",u:"https://reviewjin.com/",c:["뷰티"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x40",n:"클립뷰",u:"https://www.xn--oy2b21ffvu.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x41",n:"리뷰천국",u:"https://blog.naver.com/reviewmarketing",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x43",n:"리뷰조이",u:"https://www.reviewjoy.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
-{id:"x44",n:"리뷰어스",u:"https://reviewus.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x46",n:"테이스티커버리",u:"https://blog.naver.com/tastycovery",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
+{id:"x44",n:"리뷰어스",u:"https://reviewus.co.kr/",c:["뷰티", "제품"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x46",n:"테이스티커버리",u:"https://blog.naver.com/tastycovery",c:["맛집"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x47",n:"플레이체험단",u:"https://play0.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x48",n:"워커밍체험단",u:"https://wecoming.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x49",n:"오늘체험단",u:"https://cafe.naver.com/onulcompany/",c:["종합"],ch:["블로그"],d:"네이버 카페에서 모집해요. 카페 가입이 필요할 수 있어요.",e:false,ty:"cafe"},
 {id:"x50",n:"블릿지",u:"https://blidge.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x51",n:"여기앤다있어",u:"https://blog.naver.com/gkrtodsla15",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x52",n:"뷰릿지",u:"https://viewridge.co.kr/intro/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x53",n:"블로그주민센터",u:"https://www.from-blog.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x52",n:"뷰릿지",u:"https://viewridge.co.kr/intro/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
+{id:"x53",n:"블로그주민센터",u:"https://www.from-blog.com/",c:["제품"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x54",n:"코리아체험단",u:"https://blog.naver.com/passional90",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x55",n:"모두모여체험단",u:"https://modootogether.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x56",n:"브랜드커넥트",u:"https://brandconnect.naver.com/about",c:["종합"],ch:["블로그"],d:"네이버 공식 브랜드 협찬·제휴 플랫폼.",e:false,ty:"site"},
+{id:"x55",n:"모두모여체험단",u:"https://modootogether.com/",c:["맛집", "뷰티", "제품", "여행"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x56",n:"브랜드커넥트",u:"https://brandconnect.naver.com/about",c:["제품"],ch:["블로그"],d:"네이버 공식 브랜드 협찬·제휴 플랫폼.",e:false,ty:"site"},
 {id:"x57",n:"미즈넷",u:"https://cafe.naver.com/miznett",c:["종합"],ch:["블로그"],d:"네이버 카페에서 모집해요. 카페 가입이 필요할 수 있어요.",e:false,ty:"cafe"},
 {id:"chvu",n:"체험뷰",u:"https://chvu.co.kr/campaign",c:["종합"],ch:["블로그"],d:"지역·매장·제품으로 캠페인을 검색할 수 있어요.",e:false,ty:"site"},
 {id:"x59",n:"하이뷰",u:"https://hivu.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
 {id:"x60",n:"픽미",u:"https://www.pick-me.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x61",n:"시원뷰",u:"https://www.sioneview.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x61",n:"시원뷰",u:"https://www.sioneview.com/",c:["뷰티", "제품"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x62",n:"투게더체험단",u:"https://blog.naver.com/wayocorp",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x63",n:"힐링체험단",u:"https://blog.naver.com/adskorea2020",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
-{id:"x64",n:"메타체험단",u:"https://meta-chehumdan.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x64",n:"메타체험단",u:"https://meta-chehumdan.com/",c:["제품"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x65",n:"리뷰통",u:"http://reviewtong.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x66",n:"리뷰돌격대",u:"https://rvrush.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x67",n:"리뷰웨이브",u:"https://reviewwave.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x68",n:"한달살러",u:"https://cafe.naver.com/livethere",c:["종합"],ch:["블로그"],d:"네이버 카페에서 모집해요. 카페 가입이 필요할 수 있어요.",e:false,ty:"cafe"},
-{id:"x69",n:"크넥",u:"https://cnecbiz.com/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x70",n:"츄블",u:"https://chuble.net/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
-{id:"x71",n:"모두의 체험단",u:"https://www.modan.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x67",n:"리뷰웨이브",u:"https://reviewwave.kr/",c:["제품"],ch:["블로그","SNS 없이"],ns:"구매평 캠페인이 많아요",d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x68",n:"한달살러",u:"https://cafe.naver.com/livethere",c:["여행"],ch:["블로그"],d:"네이버 카페에서 모집해요. 카페 가입이 필요할 수 있어요.",e:false,ty:"cafe"},
+{id:"x69",n:"크넥",u:"https://cnecbiz.com/",c:["뷰티"],ch:["블로그"],d:"K뷰티 크리에이터 캠페인 플랫폼(하우랩).",e:false,ty:"site"},
+{id:"x70",n:"츄블",u:"https://chuble.net/",c:["뷰티", "맛집"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x71",n:"모두의 체험단",u:"https://www.modan.kr/",c:["제품", "뷰티", "맛집", "여행"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x72",n:"파블로체험단",u:"https://www.powerblogs.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,bad:1,ty:"site"},
-{id:"x73",n:"언택트체험단",u:"https://www.spon.co.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
+{id:"x73",n:"언택트체험단",u:"https://www.spon.co.kr/",c:["종합"],ch:["블로그"],d:"기자단 캠페인 위주예요.",e:false,ty:"site"},
 {id:"x74",n:"쑥컴퍼니체험단",u:"https://band.us/@ssukcon",c:["종합"],ch:["블로그"],d:"네이버 밴드에서 모집해요.",e:false,ty:"band"},
-{id:"x75",n:"후기업",u:"https://www.whogiup.com/",c:["종합"],ch:["블로그"],d:"배송형 제품 캠페인이 많아요.",e:false,ty:"site"},
+{id:"x75",n:"후기업",u:"https://www.whogiup.com/",c:["맛집", "제품", "여행"],ch:["블로그"],d:"배송형 제품 캠페인이 많아요.",e:false,ty:"site"},
 {id:"x76",n:"리우체험단",u:"https://blog.naver.com/wdo2",c:["종합"],ch:["블로그"],d:"네이버 블로그에 모집 공고를 올리는 곳이에요.",e:false,ty:"blog"},
 {id:"x77",n:"마녀체험단",u:"https://witchad.kr/",c:["종합"],ch:["블로그"],d:"체험단 모집 사이트.",e:false,ty:"site"},
 {id:"x78",n:"블덱스체험단",u:"https://naver.me/G4WHHDxq",c:["종합"],ch:["블로그"],d:"네이버 단축 링크로 연결돼요.",e:false,ty:"short"},
@@ -286,6 +301,7 @@ const CATS=["전체","맛집","제품","뷰티","여행","종합","모아보기"
 const RS={revu:k=>"https://www.revu.net/search?keyword="+k,reviewnote:k=>"https://www.reviewnote.co.kr/campaigns?search="+k,gangnam:k=>"https://xn--939au0g4vj8sq.net/cp/?stx="+k,dinnerq:k=>"https://dinnerqueen.net/taste?query="+k,seoulouba:k=>"https://www.seoulouba.co.kr/campaign/?q="+k,chvu:k=>"https://chvu.co.kr/campaign?q="+k,ringble:k=>"https://www.ringble.co.kr/all_search.php?action=search&search_word="+k,mrblog:k=>"https://www.mrblog.net/campaigns/search?query="+k,x55:k=>"https://modootogether.com/search.php?keyword="+k,storyn:k=>"https://www.storyn.kr/review_search_list.php?keyword="+k,"4blog":k=>"https://4blog.net/?search="+k,cometoplay:k=>"https://www.cometoplay.kr/search.php?keyword="+k,tble:k=>"https://www.tble.kr/?keyword="+k,gaboja:k=>"https://www.xn--o39a04kpnjo4k9hgflp.com/cmp/?stx="+k};
 const ATS=[["x55","https://modootogether.com/attendance.php"],["x44","https://reviewus.co.kr/attendance2.php"],["x64","https://meta-chehumdan.com/attendance.php"],["x67","https://www.reviewwave.kr/attendance.php"],["x17","https://chehumdan.com/calendar_view.php"]];
 const HOME=["hotble","reviewplace","cherrypl"];
+const CK={"맛집":"k1","제품":"k2","뷰티":"k3","여행":"k5","종합":"k6","모아보기":"k4"},HK={"블로그":"k4","인스타":"k3","유튜브":"k2","SNS 없이":"k5"};const kc=i=>"k"+(i%6+1);
 const REG=["강남","홍대","성수","잠실","부산","대구","인천","수원","대전","광주","제주"];
 const CP={link:"",text:""}; /* 쿠팡 파트너스: link에 본인 파트너스 링크, text에 버튼 문구 */
 const K="chehum-v1";
@@ -311,8 +327,8 @@ $("grid").innerHTML=L.length?L.map(s=>{const fv=st.fav.includes(s.id),dn=!!st.do
 <div class="m"><div class="nm"><a href="${esc(s.u)}" target="_blank" rel="noopener" data-open="${s.id}">${esc(s.n)}</a></div>
 <div class="url">${esc(s.u.replace(/^https:\/\/(www\.)?/,""))}</div>
 <p class="ds">${esc(s.d)}</p>
-<div class="tags">${s.c.map(c=>`<span class="tg cat">${esc(c)}</span>`).join("")}${s.ch.map(c=>`<span class="tg${c==="SNS 없이"?" nosns":""}">${esc(c)}</span>`).join("")}${s.e?'<span class="tg easy">초보 추천</span>':""}${RS[s.id]?'<span class="tg rs">지역 검색</span>':""}${s.bad?'<span class="tg bad">12/10 접속 안 됨</span>':""}${ATS.some(a=>a[0]===s.id)?'<span class="tg rs">출석 체크</span>':""}</div>${s.ns?`<p class="ns">SNS 없이: ${esc(s.ns)}</p>`:""}<a class="go" href="${esc(s.u)}" target="_blank" rel="noopener" data-open="${s.id}">사이트 바로가기 →</a></div>
-<div class="s"><button class="btn fav${fv?" on":""}" type="button" data-fav="${s.id}" aria-pressed="${fv}" aria-label="${esc(s.n)} 즐겨찾기">${star}</button>
+<div class="tags">${s.c.map(c=>`<span class="tg cat ${CK[c]||"k6"}">${esc(c)}</span>`).join("")}${s.ch.map(c=>`<span class="tg ${HK[c]||"k6"}">${esc(c)}</span>`).join("")}${s.e?'<span class="tg easy">초보 추천</span>':""}${RS[s.id]?'<span class="tg rs">지역 검색</span>':""}${s.bad?'<span class="tg bad">12/10 접속 안 됨</span>':""}${ATS.some(a=>a[0]===s.id)?'<span class="tg rs">출석 체크</span>':""}</div>${s.ns?`<p class="ns">SNS 없이: ${esc(s.ns)}</p>`:""}<a class="go" href="${esc(s.u)}" target="_blank" rel="noopener" data-open="${s.id}">사이트 바로가기 →</a></div>
+<div class="s" style="background:color-mix(in srgb,var(--p${(CK[s.c[0]]||"k6").slice(1)}) 55%,var(--card))"><button class="btn fav${fv?" on":""}" type="button" data-fav="${s.id}" aria-pressed="${fv}" aria-label="${esc(s.n)} 즐겨찾기">${star}</button>
 <button class="btn chk${dn?" on":""}" type="button" data-done="${s.id}" aria-pressed="${dn}" aria-label="${esc(s.n)} 오늘 확인함">${chk}</button></div></article>`}).join(""):`<div class="empty">조건에 맞는 사이트가 없어요. 필터를 줄이거나 검색어를 바꿔 보세요.</div>`;
 $("count").textContent=`${L.length}개 사이트`;
 $("tSites").textContent=S.length;$("tFav").textContent=st.fav.length;$("tDone").textContent=`${Object.keys(st.done).length}/${S.length}`;
@@ -342,11 +358,11 @@ let g=["일","월","화","수","목","금","토"].map(x=>`<i>${x}</i>`).join("")
 for(let d=1;d<=days;d++){const k=dk(new Date(y,m,d));g+=`<span class="${set.has(k)?"on":""}${k===tk?" today":""}" aria-label="${m+1}월 ${d}일${set.has(k)?" 출석":""}">${set.has(k)?"✓":d}</span>`}
 $("cal").innerHTML=g;
 const best=(()=>{const s=[...set].sort();let b=0,r=0,p=null;for(const x of s){const d=new Date(x+"T00:00:00");r=p&&(d-p)/864e5===1?r+1:1;b=Math.max(b,r);p=d}return b})();
-const sd=st0=>0;$("ats").innerHTML=ATS.map(([id,u])=>{const s=S.find(x=>x.id===id);const dn=!!(window.__st&&window.__st.done[id]);return `<a class="${dn?"dn":""}" href="${esc(u)}" target="_blank" rel="noopener" data-open="${id}">${dn?"✓ ":""}${esc(s.n)} 출석하기</a>`}).join("");
+const sd=st0=>0;$("ats").innerHTML=ATS.map(([id,u],i)=>{const s=S.find(x=>x.id===id);const dn=!!(window.__st&&window.__st.done[id]);return `<a class="${dn?"dn":kc(i)}" href="${esc(u)}" target="_blank" rel="noopener" data-open="${id}">${dn?"✓ ":""}${esc(s.n)} 출석하기</a>`}).join("");
 $("badges").innerHTML=BADGE.map(([n,t])=>`<span class="bd${best>=n?" got":""}">${t}${best>=n?"":` (${n}일 연속)`}</span>`).join("");};
 $("attBtn").addEventListener("click",()=>{const tk=dk(new Date());if(!ATT.includes(tk)){ATT.push(tk);try{localStorage.setItem(ATT_K,JSON.stringify(ATT))}catch(e){}}attDraw()});
 attDraw();
-$("regChips").innerHTML=REG.map(r=>`<button type="button" data-reg="${esc(r)}">${esc(r)}</button>`).join("");
+$("regChips").innerHTML=REG.map((r,i)=>`<button type="button" class="${kc(i)}" data-reg="${esc(r)}">${esc(r)}</button>`).join("");
 const recs=()=>{try{return JSON.parse(localStorage.getItem(K+"-rec")||"{}")}catch(e){return {}}};
 let REC=recs();
 const md=t=>{const d=new Date(t);return (d.getMonth()+1)+"/"+d.getDate()};
@@ -363,6 +379,7 @@ $("regChips").addEventListener("click",e=>{const b=e.target.closest("[data-reg]"
 try{const lr=localStorage.getItem(K+"-reg");if(lr){$("rq").value=lr;regShow(lr)}}catch(e){}
 if(CP.link){const c=$("cp");c.hidden=false;c.innerHTML=`<span>${esc(CP.text||"체험단 준비물 쿠팡에서 보기")}</span><a href="${esc(CP.link)}" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a><small>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small>`}
 draw();
+if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 </script>
 </body>
