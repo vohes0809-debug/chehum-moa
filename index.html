@@ -146,6 +146,7 @@ main.wrap{box-sizing:content-box}
 .nm{display:flex;align-items:center;gap:10px}.lg{position:relative;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:15px}.lg img{position:absolute;inset:0;margin:auto;width:24px;height:24px;object-fit:contain;background:#fff;border-radius:6px;padding:0;box-shadow:0 0 0 5px #fff}
 .tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--band) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto}.tabs button{flex:1;min-width:max-content;min-height:44px;font-size:15px;font-weight:700;border:0;border-radius:12px;background:var(--chip);color:var(--soft)}.tabs button[aria-selected="true"]{background:var(--acc);color:var(--onacc)}
 body[data-tab="sites"] .pt-att,body[data-tab="sites"] .pt-sch,body[data-tab="att"] .pt-sites,body[data-tab="att"] .pt-sch,body[data-tab="sch"] .pt-sites,body[data-tab="sch"] .pt-att{display:none!important}
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(40,16,28,.45)}.pop[hidden]{display:none}.popc{width:min(420px,100%);max-height:85vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}.popc h2{font:400 22px/1.2 "Black Han Sans",sans-serif;margin:0}.pops{margin:6px 0 12px;color:var(--soft);font-size:14px}.popi{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--chip);margin-top:6px}.popi .dday{flex:none;min-width:58px;text-align:center;border-radius:10px;padding:6px 4px;font-weight:800;background:var(--acc);color:var(--onacc)}.popi.over .dday{background:#7a2b45}.popi b{display:block}.popi small{color:var(--soft);font-size:13px}.popb{display:flex;gap:8px;margin-top:16px}.popb .attb{flex:1}.popn{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -230,6 +231,7 @@ try{new PartnersCoupang.G({"id":550851,"trackingCode":"AF9029071","subId":null,"
 <small>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small></section>
 <script>setTimeout(function(){var b=document.getElementById("cpb");if(b&&!b.querySelector("iframe"))b.hidden=true},4000)</script>
 </main>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT"><div class="popc"><h2 id="popT">⏰ 마감이 다가온 리뷰</h2><p class="pops">마감이 3일 안으로 남았거나 이미 지난 리뷰예요.</p><div id="popL"></div><div class="popb"><button type="button" class="attb" id="popGo">일정 보기</button><button type="button" id="popX">닫기</button></div><label class="popn"><input type="checkbox" id="popNo"> 오늘은 그만 보기</label></div></div>
 <script>
 {
 const S=[
@@ -459,7 +461,15 @@ $("schLt").textContent=sel?`${fmt(sel)} 일정`:"다가오는 일정";$("schAll"
 $("schList").innerHTML=L.length?L.map(({x,n})=>{const di=x.d?dd(x.d):null;const lab=x.done?"완료":n?dlab(dd(n[1])):"-";const urg=!x.done&&n&&dd(n[1])<=2;
 return `<div class="sci${x.done?" done":""}"><div class="dday${urg?" urg":""}">${lab}<small style="display:block;font-weight:400;font-size:11px">${x.done?"":n?(n[0]==="v"?x.t:"마감"):""}</small></div><div class="bd"><b>${esc(x.n)}</b><small>${esc([x.s,x.t].filter(Boolean).join(" · "))}</small><small>${x.v?`${x.t==="배송"?"수령":"방문"} ${fmt(x.v)}${x.vd?" ✓":""}`:""}${x.v&&x.d?" · ":""}${x.d?`리뷰 마감 ${fmt(x.d)}`:""}</small>${x.m?`<small>${esc(x.m)}</small>`:""}
 <div class="ac">${x.v?`<button type="button" data-a="vd" data-id="${x.id}">${x.vd?"방문 취소":x.t==="배송"?"받았어요":"다녀왔어요"}</button>`:""}<button type="button" data-a="done" data-id="${x.id}">${x.done?"다시 진행":"리뷰 완료"}</button><button type="button" data-a="edit" data-id="${x.id}">수정</button><button type="button" data-a="ics" data-id="${x.id}">폰 캘린더에 추가</button><button type="button" data-a="del" data-id="${x.id}">삭제</button></div></div></div>`}).join(""):`<p class="schem">${sel?"이 날은 일정이 없어요. 위의 '+ 일정 추가'로 넣어 보세요.":"아직 일정이 없어요. 체험단에 선정되면 '+ 일정 추가'로 적어 두세요."}</p>`};
-sdraw()}
+sdraw()
+/* 마감 임박 팝업 */
+{const PK=K+"-pop";const due=SC.filter(x=>!x.done&&x.d&&dd(x.d)<=3).sort((a,b)=>a.d<b.d?-1:1);let seen="";try{seen=localStorage.getItem(PK)||""}catch(e){}
+const close=()=>{if($("popNo").checked){try{localStorage.setItem(PK,td())}catch(e){}}$("pop").hidden=true};
+if(due.length&&seen!==td()){$("popL").innerHTML=due.map(x=>{const n=dd(x.d);return `<div class="popi${n<0?" over":""}"><div class="dday">${dlab(n)}</div><div><b>${esc(x.n)}</b><small>${esc(x.s?x.s+" · ":"")}리뷰 마감 ${fmt(x.d)}${n<0?" (지났어요)":""}</small></div></div>`}).join("");
+$("popT").textContent=`⏰ 마감이 다가온 리뷰 ${due.length}개`;$("pop").hidden=false}
+$("popX").onclick=close;$("popGo").onclick=()=>{close();const b=document.querySelector('#tabs [data-tab="sch"]');if(b)b.click()};
+$("pop").addEventListener("click",e=>{if(e.target.id==="pop")close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pop").hidden)close()})}
+}
 
 /* 상단 메뉴 */
 {const tag=(sel,c)=>document.querySelectorAll(sel).forEach(e=>e.classList.add(c));
