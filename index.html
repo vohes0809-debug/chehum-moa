@@ -139,9 +139,21 @@ main.wrap{box-sizing:content-box}
 @media(max-width:700px){.att{grid-template-columns:minmax(0,1fr)}.att>.cal{grid-column:1;grid-row:auto;width:100%;max-width:280px}}
 @media(prefers-reduced-motion:no-preference){.t:hover{transform:translateY(-2px)}}
 .cpb{margin:18px auto 8px;max-width:680px;padding:10px 10px 8px;border-radius:16px;background:#fff;border:1px solid var(--band);text-align:center}.cpb[hidden]{display:none}.cpt{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--acc)}.cpw{overflow:hidden;border-radius:10px}.cpw iframe{width:100%!important;max-width:100%!important;display:block}.cpb small{display:block;margin-top:6px;font-size:11px;color:#9a8a90}
+.sch .schf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px;padding:14px;border-radius:14px;background:var(--chip)}.schf[hidden]{display:none}.schf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}.schf .wide{grid-column:1/-1}.schf input,.schf select{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px}.schbt{display:flex;gap:8px}
+.schnav{display:flex;align-items:center;gap:12px;margin:16px 0 8px}.schnav b{min-width:100px;text-align:center}.schnav button{min-width:40px}
+.scal span{position:relative;cursor:pointer;border:0;font:inherit;font-size:13px}.scal span.sel{outline:2px solid var(--acc);outline-offset:1px}.scal span em{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);display:flex;gap:2px}.scal em i,.schlg i{width:6px;height:6px;border-radius:50%;display:inline-block}.dv{background:var(--acc)}.dd{background:#8a6cd1}.schlg{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--soft);margin:6px 0 0!important}.schlg i:last-of-type{margin-left:8px}
+.schh{display:flex;align-items:center;justify-content:space-between;gap:8px}.sci{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card)}.sci.done{opacity:.55}.sci .dday{flex:none;min-width:56px;text-align:center;border-radius:10px;padding:6px 4px;font-weight:700;font-size:14px;background:var(--chip)}.sci .dday.urg{background:var(--acc);color:var(--onacc)}.sci .bd{flex:1;min-width:0}.sci .bd b{display:block;font-size:16px}.sci .bd small{display:block;color:var(--soft);font-size:13px;margin-top:2px}.sci .ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sci .ac button{min-height:32px;font-size:13px;padding:4px 10px}.schio{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.schimp{display:inline-flex;align-items:center;font-size:14px;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}.schem{color:var(--soft);font-size:14px;margin:8px 0 0}
+.nm{display:flex;align-items:center;gap:10px}.lg{position:relative;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:15px}.lg img{position:absolute;inset:0;margin:auto;width:24px;height:24px;object-fit:contain;background:#fff;border-radius:6px;padding:0;box-shadow:0 0 0 5px #fff}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--band) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto}.tabs button{flex:1;min-width:max-content;min-height:44px;font-size:15px;font-weight:700;border:0;border-radius:12px;background:var(--chip);color:var(--soft)}.tabs button[aria-selected="true"]{background:var(--acc);color:var(--onacc)}
+body[data-tab="sites"] .pt-att,body[data-tab="sites"] .pt-sch,body[data-tab="att"] .pt-sites,body[data-tab="att"] .pt-sch,body[data-tab="sch"] .pt-sites,body[data-tab="sch"] .pt-att{display:none!important}
 </style>
 </head>
 <body>
+<nav class="tabs" id="tabs" role="tablist" aria-label="메뉴">
+<button type="button" role="tab" data-tab="sites">🔍 사이트 찾기</button>
+<button type="button" role="tab" data-tab="att">✅ 출석 체크</button>
+<button type="button" role="tab" data-tab="sch">📅 내 일정</button>
+</nav>
 <header class="band top">
 <div class="wrap">
 <div class="head">
@@ -180,6 +192,26 @@ main.wrap{box-sizing:content-box}
 <div class="cal" id="cal"></div>
 <h3 class="ah">체험단 사이트 출석 체크 바로가기</h3><p class="ap">출석 체크 메뉴가 있는 사이트예요. 로그인한 뒤 출석하면 사이트 포인트를 받을 수 있어요. 누르면 오늘 출석으로 표시돼요.</p><div class="as" id="ats"></div>
 <div class="badges" id="badges"></div>
+</section>
+<section class="att sch" id="sch">
+<div class="atth"><div><h2>내 체험단 일정</h2><p>선정된 체험단의 방문일과 리뷰 마감일을 적어 두세요. 이 폰에만 저장돼요.</p></div>
+<button type="button" class="attb" id="schAdd">+ 일정 추가</button></div>
+<form class="schf" id="schForm" hidden>
+<label>캠페인 이름<input id="sfN" required maxlength="60" placeholder="예: 성수 브런치 카페"></label>
+<label>사이트<input id="sfS" list="schSites" maxlength="30" placeholder="예: 레뷰"></label>
+<label>종류<select id="sfT"><option>방문</option><option>배송</option><option>기자단</option></select></label>
+<label>방문·수령일<input id="sfV" type="date"></label>
+<label>리뷰 마감일<input id="sfD" type="date"></label>
+<label class="wide">메모<input id="sfM" maxlength="120" placeholder="예: 2인 메뉴 제공, 사진 15장"></label>
+<div class="wide schbt"><button type="submit" class="attb">저장</button><button type="button" id="sfX">취소</button></div>
+<datalist id="schSites"></datalist>
+</form>
+<div class="schnav"><button type="button" id="schPrev" aria-label="이전 달">‹</button><b id="schYm"></b><button type="button" id="schNext" aria-label="다음 달">›</button></div>
+<div class="cal scal" id="schCal"></div>
+<p class="schlg"><i class="dv"></i>방문·수령 <i class="dd"></i>리뷰 마감</p>
+<div class="schh"><h3 class="ah" id="schLt">다가오는 일정</h3><button type="button" id="schAll" hidden>전체 보기</button></div>
+<div id="schList"></div>
+<div class="schio"><button type="button" id="schExp">백업 파일 저장</button><label class="schimp">백업 불러오기<input type="file" id="schImp" accept=".json,application/json" hidden></label></div>
 </section>
 <div class="filters">
 <div class="row" id="catRow"><em>분야</em></div>
@@ -320,6 +352,7 @@ if(st.day!==today){st.done={};st.day=today}
 window.__st=st;let f={cat:"전체",ch:"전체",easy:false,favOnly:false,q:"",sort:"base"};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
+const hostOf=u=>{try{return new URL(u).hostname}catch(e){return ""}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const star='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>';
 const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -332,7 +365,7 @@ let L=S.filter(s=>(f.cat==="전체"||s.c.includes(f.cat))&&(f.ch==="전체"||s.c
 if(f.sort==="name")L=[...L].sort((a,b)=>a.n.localeCompare(b.n,"ko"));
 if(f.sort==="fav")L=[...L].sort((a,b)=>st.fav.includes(b.id)-st.fav.includes(a.id));
 $("grid").innerHTML=L.length?L.map(s=>{const fv=st.fav.includes(s.id),dn=!!st.done[s.id];return `<article class="t${dn?" done":""}">
-<div class="m"><div class="nm"><a href="${esc(s.u)}" target="_blank" rel="noopener" data-open="${s.id}">${esc(s.n)}</a></div>
+<div class="m"><div class="nm"><span class="lg ${CK[s.c[0]]||"k6"}" aria-hidden="true"><b>${esc(s.n.replace(/^네이버\s*/,"").charAt(0))}</b><img src="https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(hostOf(s.u))}" alt="" loading="lazy" onload="if(this.naturalWidth<20)this.remove()" onerror="this.remove()"></span><a href="${esc(s.u)}" target="_blank" rel="noopener" data-open="${s.id}">${esc(s.n)}</a></div>
 <div class="url">${esc(s.u.replace(/^https:\/\/(www\.)?/,""))}</div>
 <p class="ds">${esc(s.d)}</p>
 <div class="tags">${s.c.map(c=>`<span class="tg cat ${CK[c]||"k6"}">${esc(c)}</span>`).join("")}${s.ch.map(c=>`<span class="tg ${HK[c]||"k6"}">${esc(c)}</span>`).join("")}${s.e?'<span class="tg easy">초보 추천</span>':""}${RS[s.id]?'<span class="tg rs">지역 검색</span>':""}${s.bad?'<span class="tg bad">12/10 접속 안 됨</span>':""}${ATS.some(a=>a[0]===s.id)?'<span class="tg rs">출석 체크</span>':""}</div>${s.ns?`<p class="ns">SNS 없이: ${esc(s.ns)}</p>`:""}<a class="go" href="${esc(s.u)}" target="_blank" rel="noopener" data-open="${s.id}">사이트 바로가기 →</a></div>
@@ -386,6 +419,54 @@ $("regForm").addEventListener("submit",e=>{e.preventDefault();regShow($("rq").va
 $("regChips").addEventListener("click",e=>{const b=e.target.closest("[data-reg]");if(!b)return;$("rq").value=b.dataset.reg;regShow(b.dataset.reg)});
 try{const lr=localStorage.getItem(K+"-reg");if(lr){$("rq").value=lr;regShow(lr)}}catch(e){}
 if(CP.link){const c=$("cp");c.hidden=false;c.innerHTML=`<span>${esc(CP.text||"체험단 준비물 쿠팡에서 보기")}</span><a href="${esc(CP.link)}" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a><small>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small>`}
+
+/* 내 체험단 일정 */
+{const SK=K+"-sch";let SC=[];try{SC=JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){}
+const ssave=()=>{try{localStorage.setItem(SK,JSON.stringify(SC))}catch(e){}};
+const td=()=>dk(new Date());let cur=new Date();cur.setDate(1);let sel=null,editId=null;
+$("schSites").innerHTML=S.map(x=>`<option value="${esc(x.n)}">`).join("");
+const fmt=k=>{if(!k)return"";const d=new Date(k+"T00:00:00");return `${d.getMonth()+1}/${d.getDate()}(${"일월화수목금토"[d.getDay()]})`};
+const dd=k=>Math.round((new Date(k+"T00:00:00")-new Date(td()+"T00:00:00"))/864e5);
+const dlab=n=>n===0?"D-day":n>0?"D-"+n:"D+"+(-n);
+const next=x=>{const t=td();if(x.v&&x.v>=t&&!x.vd)return["v",x.v];if(x.d)return["d",x.d];return x.v?["v",x.v]:null};
+const form=$("schForm");
+const openF=x=>{form.hidden=false;editId=x?x.id:null;$("sfN").value=x?x.n:"";$("sfS").value=x?x.s:"";$("sfT").value=x?x.t:"방문";$("sfV").value=x?x.v:(sel||"");$("sfD").value=x?x.d:"";$("sfM").value=x?x.m:"";$("sfN").focus()};
+$("schAdd").onclick=()=>openF(null);$("sfX").onclick=()=>{form.hidden=true};
+form.onsubmit=e=>{e.preventDefault();const o={n:$("sfN").value.trim(),s:$("sfS").value.trim(),t:$("sfT").value,v:$("sfV").value,d:$("sfD").value,m:$("sfM").value.trim()};if(!o.n)return;
+if(editId){Object.assign(SC.find(x=>x.id===editId),o)}else{SC.push({id:Date.now().toString(36),done:false,...o})}
+ssave();form.hidden=true;const k=o.v||o.d;if(k){const d=new Date(k+"T00:00:00");cur=new Date(d.getFullYear(),d.getMonth(),1)}sdraw()};
+$("schPrev").onclick=()=>{cur.setMonth(cur.getMonth()-1);sdraw()};$("schNext").onclick=()=>{cur.setMonth(cur.getMonth()+1);sdraw()};
+$("schAll").onclick=()=>{sel=null;sdraw()};
+$("schCal").onclick=e=>{const sp=e.target.closest("span[data-k]");if(!sp)return;sel=sel===sp.dataset.k?null:sp.dataset.k;sdraw()};
+const ics=x=>{const z=k=>k.replace(/-/g,""),nx=k=>{const d=new Date(k+"T00:00:00");d.setDate(d.getDate()+1);return z(dk(d))},q=t=>t.replace(/[,;\\]/g,m=>"\\"+m);
+let ev="";const add=(k,t)=>{ev+=`BEGIN:VEVENT\r\nUID:${x.id}-${t}@miso\r\nDTSTAMP:${z(td())}T000000\r\nDTSTART;VALUE=DATE:${z(k)}\r\nDTEND;VALUE=DATE:${nx(k)}\r\nSUMMARY:${q((t==="v"?"[체험 "+x.t+"] ":"[리뷰 마감] ")+x.n)}\r\nDESCRIPTION:${q((x.s?x.s+" ":"")+(x.m||""))}\r\nBEGIN:VALARM\r\nTRIGGER:-PT15H\r\nACTION:DISPLAY\r\nDESCRIPTION:${q(x.n)}\r\nEND:VALARM\r\nEND:VEVENT\r\n`};
+if(x.v)add(x.v,"v");if(x.d)add(x.d,"d");return "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//miso//chehum//KO\r\n"+ev+"END:VCALENDAR\r\n"};
+const dl=(txt,name,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+$("schList").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const x=SC.find(y=>y.id===b.dataset.id);if(!x)return;const a=b.dataset.a;
+if(a==="vd"){x.vd=!x.vd}else if(a==="done"){x.done=!x.done}else if(a==="edit"){openF(x);return}else if(a==="ics"){dl(ics(x),"체험단-"+x.n.slice(0,20)+".ics","text/calendar");return}else if(a==="del"){if(!b.dataset.c){b.dataset.c=1;b.textContent="한 번 더 누르면 삭제";return}SC=SC.filter(y=>y!==x)}
+ssave();sdraw()};
+$("schExp").onclick=()=>dl(JSON.stringify(SC,null,1),"미소체험단-일정백업.json","application/json");
+$("schImp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const a=JSON.parse(t);if(Array.isArray(a)){const ids=new Set(SC.map(x=>x.id));a.forEach(x=>{if(x&&x.n&&!ids.has(x.id))SC.push(x)});ssave();sdraw()}}catch(err){}});e.target.value=""};
+const sdraw=()=>{const y=cur.getFullYear(),m=cur.getMonth(),t=td();$("schYm").textContent=`${y}년 ${m+1}월`;
+const mp={};SC.forEach(x=>{if(x.v)(mp[x.v]=mp[x.v]||new Set).add("v");if(x.d)(mp[x.d]=mp[x.d]||new Set).add("d")});
+const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+let g=["일","월","화","수","목","금","토"].map(x=>`<i>${x}</i>`).join("")+"<span class=\"blank\"></span>".repeat(first);
+for(let d=1;d<=days;d++){const k=dk(new Date(y,m,d)),e=mp[k];g+=`<span data-k="${k}" role="button" tabindex="0" class="${k===t?"today":""}${k===sel?" sel":""}" aria-label="${m+1}월 ${d}일${e?" 일정 있음":""}">${d}${e?`<em>${e.has("v")?'<i class="dv"></i>':""}${e.has("d")?'<i class="dd"></i>':""}</em>`:""}</span>`}
+$("schCal").innerHTML=g;
+let L=sel?SC.filter(x=>x.v===sel||x.d===sel):SC.filter(x=>!x.done||(x.d||x.v||"")>=t);
+L=L.map(x=>({x,n:next(x)})).sort((a,b)=>(a.x.done-b.x.done)||((a.n?a.n[1]:"9")<(b.n?b.n[1]:"9")?-1:1));
+$("schLt").textContent=sel?`${fmt(sel)} 일정`:"다가오는 일정";$("schAll").hidden=!sel;
+$("schList").innerHTML=L.length?L.map(({x,n})=>{const di=x.d?dd(x.d):null;const lab=x.done?"완료":n?dlab(dd(n[1])):"-";const urg=!x.done&&n&&dd(n[1])<=2;
+return `<div class="sci${x.done?" done":""}"><div class="dday${urg?" urg":""}">${lab}<small style="display:block;font-weight:400;font-size:11px">${x.done?"":n?(n[0]==="v"?x.t:"마감"):""}</small></div><div class="bd"><b>${esc(x.n)}</b><small>${esc([x.s,x.t].filter(Boolean).join(" · "))}</small><small>${x.v?`${x.t==="배송"?"수령":"방문"} ${fmt(x.v)}${x.vd?" ✓":""}`:""}${x.v&&x.d?" · ":""}${x.d?`리뷰 마감 ${fmt(x.d)}`:""}</small>${x.m?`<small>${esc(x.m)}</small>`:""}
+<div class="ac">${x.v?`<button type="button" data-a="vd" data-id="${x.id}">${x.vd?"방문 취소":x.t==="배송"?"받았어요":"다녀왔어요"}</button>`:""}<button type="button" data-a="done" data-id="${x.id}">${x.done?"다시 진행":"리뷰 완료"}</button><button type="button" data-a="edit" data-id="${x.id}">수정</button><button type="button" data-a="ics" data-id="${x.id}">폰 캘린더에 추가</button><button type="button" data-a="del" data-id="${x.id}">삭제</button></div></div></div>`}).join(""):`<p class="schem">${sel?"이 날은 일정이 없어요. 위의 '+ 일정 추가'로 넣어 보세요.":"아직 일정이 없어요. 체험단에 선정되면 '+ 일정 추가'로 적어 두세요."}</p>`};
+sdraw()}
+
+/* 상단 메뉴 */
+{const tag=(sel,c)=>document.querySelectorAll(sel).forEach(e=>e.classList.add(c));
+tag("#regForm,#regOut,.search,#resetDay,.filters,#cp,#count,#grid,.note","pt-sites");tag("#att","pt-att");tag("#sch","pt-sch");
+const TK=K+"-tab";const go=(t,scroll)=>{if(!["sites","att","sch"].includes(t))t="sites";document.body.dataset.tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));try{localStorage.setItem(TK,t)}catch(e){}if(scroll){const n=$("tabs");if(n.getBoundingClientRect().top<0||scroll===2)window.scrollTo({top:n.offsetTop,behavior:"smooth"})}};
+$("tabs").onclick=e=>{const b=e.target.closest("button[data-tab]");if(b)go(b.dataset.tab,1)};
+let t0=(location.hash||"").slice(1);if(!t0){try{t0=localStorage.getItem(TK)||"sites"}catch(e){t0="sites"}}go(t0)}
 draw();
 if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
