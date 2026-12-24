@@ -145,8 +145,22 @@ main.wrap{box-sizing:content-box}
 .schh{display:flex;align-items:center;justify-content:space-between;gap:8px}.sci{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card)}.sci.done{opacity:.55}.sci .dday{flex:none;min-width:56px;text-align:center;border-radius:10px;padding:6px 4px;font-weight:700;font-size:14px;background:var(--chip)}.sci .dday.urg{background:var(--acc);color:var(--onacc)}.sci .bd{flex:1;min-width:0}.sci .bd b{display:block;font-size:16px}.sci .bd small{display:block;color:var(--soft);font-size:13px;margin-top:2px}.sci .ac{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sci .ac button{min-height:32px;font-size:13px;padding:4px 10px}.schio{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.schimp{display:inline-flex;align-items:center;font-size:14px;border:1px solid var(--acc);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}.schem{color:var(--soft);font-size:14px;margin:8px 0 0}
 .nm{display:flex;align-items:center;gap:10px}.lg{position:relative;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:15px}.lg img{position:absolute;inset:0;margin:auto;width:24px;height:24px;object-fit:contain;background:#fff;border-radius:6px;padding:0;box-shadow:0 0 0 5px #fff}
 .tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--band) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto}.tabs button{flex:1;min-width:max-content;min-height:44px;font-size:15px;font-weight:700;border:0;border-radius:12px;background:var(--chip);color:var(--soft)}.tabs button[aria-selected="true"]{background:var(--acc);color:var(--onacc)}
-body[data-tab="sites"] .pt-att,body[data-tab="sites"] .pt-sch,body[data-tab="att"] .pt-sites,body[data-tab="att"] .pt-sch,body[data-tab="sch"] .pt-sites,body[data-tab="sch"] .pt-att{display:none!important}
+body:not([data-tab="sites"]) .pt-sites,body:not([data-tab="att"]) .pt-att,body:not([data-tab="sch"]) .pt-sch:not(.pt-pay),body:not([data-tab="pay"]) .pt-pay:not(.pt-sch),body:not([data-tab="sch"]):not([data-tab="pay"]) .pt-sch.pt-pay{display:none!important}
 .pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(40,16,28,.45)}.pop[hidden]{display:none}.popc{width:min(420px,100%);max-height:85vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}.popc h2{font:400 22px/1.2 "Black Han Sans",sans-serif;margin:0}.pops{margin:6px 0 12px;color:var(--soft);font-size:14px}.popi{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--chip);margin-top:6px}.popi .dday{flex:none;min-width:58px;text-align:center;border-radius:10px;padding:6px 4px;font-weight:800;background:var(--acc);color:var(--onacc)}.popi.over .dday{background:#7a2b45}.popi b{display:block}.popi small{color:var(--soft);font-size:13px}.popb{display:flex;gap:8px;margin-top:16px}.popb .attb{flex:1}.popn{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--soft)}
+.att.sch{display:block}.att.sch>.scal{width:100%;max-width:none;grid-column:auto;grid-row:auto;gap:4px!important}
+.scal span{aspect-ratio:auto!important;min-height:68px;border-radius:10px!important;display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;padding:4px 3px;overflow:hidden;background:var(--chip)}
+.scal span.blank{background:none}.scal span u{text-decoration:none;font-size:12px;line-height:1.2;padding-left:2px;color:var(--soft)}.scal span.today u{color:var(--acc);font-weight:800}.scal span.today{outline:2px solid var(--acc)!important}.scal span.sel{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.scal .ev{position:static!important;transform:none!important;display:block!important;font-style:normal;font-size:10.5px;line-height:1.25;padding:2px 4px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;color:#fff}.scal .evv{background:var(--acc)}.scal .evd{background:#8a6cd1}.scal .evx{opacity:.45;text-decoration:line-through}.scal .evm{position:static!important;transform:none!important;display:block!important;font-style:normal;font-size:10px;color:var(--soft);padding-left:3px}
+@media(min-width:700px){.scal span{min-height:84px}.scal .ev{font-size:12px}}
+.att.pay{display:block}.pyt{margin-top:10px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.pyt p{margin:0;color:var(--soft);font-size:14px}.pyt strong{display:block;font:400 36px/1.2 "Black Han Sans",sans-serif;margin:6px 0}.pyt small{color:var(--soft);font-size:14px}.pyt small .in{color:#2e9e6a;font-weight:700}
+.pys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.pys div{padding:14px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.pys b{display:block;font:400 24px/1.2 "Black Han Sans",sans-serif}.pys span{font-size:13px;color:var(--soft)}
+.pysh{margin-top:10px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.pysh .attb{width:100%}.pyo{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:14px}.pyo label{display:flex;align-items:center;gap:6px}.pyo input{width:18px;height:18px;accent-color:var(--acc)}
+.pyc{margin-top:10px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.pych{display:flex;justify-content:space-between;align-items:center;gap:8px}.pych .ah{margin:0}.pyseg{display:flex;gap:6px}.pyseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pyr{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pyr:last-child{border-bottom:0}.pyr i{width:12px;height:12px;border-radius:50%}.pyr b{font-size:16px}.pyr b small{font-weight:400;color:var(--soft);margin-left:4px}.pyr em{font-style:normal;font-weight:700}.pyr .bar{grid-column:2/4;height:8px;border-radius:99px;background:var(--chip);overflow:hidden}.pyr .bar{display:flex}.pyr .bar span{display:block;height:100%;border-radius:99px}.pyr .bar .bp{background:#2e9e6a;margin-left:2px}.pyn{font-size:13px;color:var(--soft);margin:10px 2px 0!important}.pye{color:var(--soft);font-size:14px;padding:10px 0}
+.pyab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pya{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc)}.pya.pyp{border-left-color:#2e9e6a}.pya span{display:block;font-size:13px;color:var(--soft)}.pya b{display:block;font:400 24px/1.25 "Black Han Sans",sans-serif;margin-top:4px}.pya.pyp b{color:#2e9e6a}.pya small{font-size:12px;color:var(--soft)}.pysp{grid-column:2/4;font-size:12px;color:var(--soft)}
+.gate{text-align:left}.gate h2{font:400 24px/1.2 "Black Han Sans",sans-serif;margin:0}.gate p{color:var(--soft);font-size:15px}.gate label{display:block;font-size:14px;margin:12px 0 6px}.gate input{flex:1;font:inherit;font-size:16px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);color:var(--ink)}.gate .regrow{display:flex;gap:8px;flex-wrap:wrap}.gmsg{font-weight:700;color:var(--acc)!important}.gsm{font-size:13px!important}.gsm a{color:var(--acc)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;min-height:50px;margin-top:14px;font-size:16px;font-weight:700;background:#fff;color:#3c4043;border:1px solid #dadce0;border-radius:12px}.gmail{margin-top:12px}.gmail summary{cursor:pointer;color:var(--soft);font-size:14px}
+body.needauth #sch,body.needauth #pay{display:none!important}.gate[hidden],.acct[hidden]{display:none!important}.acct{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--soft)}.acct button{min-height:32px;font-size:13px}
 </style>
 </head>
 <body>
@@ -154,6 +168,7 @@ body[data-tab="sites"] .pt-att,body[data-tab="sites"] .pt-sch,body[data-tab="att
 <button type="button" role="tab" data-tab="sites">🔍 사이트 찾기</button>
 <button type="button" role="tab" data-tab="att">✅ 출석 체크</button>
 <button type="button" role="tab" data-tab="sch">📅 내 일정</button>
+<button type="button" role="tab" data-tab="pay">💰 정산</button>
 </nav>
 <header class="band top">
 <div class="wrap">
@@ -194,6 +209,16 @@ body[data-tab="sites"] .pt-att,body[data-tab="sites"] .pt-sch,body[data-tab="att
 <h3 class="ah">체험단 사이트 출석 체크 바로가기</h3><p class="ap">출석 체크 메뉴가 있는 사이트예요. 로그인한 뒤 출석하면 사이트 포인트를 받을 수 있어요. 누르면 오늘 출석으로 표시돼요.</p><div class="as" id="ats"></div>
 <div class="badges" id="badges"></div>
 </section>
+<section class="att gate pt-sch pt-pay" id="gate" hidden>
+<h2>🔒 로그인하고 내 일정·정산 쓰기</h2>
+<p>일정과 정산 기록은 내 계정에 안전하게 저장돼서, 폰을 바꿔도 그대로 이어져요. 체험단 검색과 출석 체크는 로그인 없이 쓸 수 있어요.</p>
+<button type="button" class="gbtn" id="gateG"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>구글로 로그인</button>
+<details class="gmail"><summary>이메일로 로그인</summary>
+<form id="gateForm"><label for="gateEmail">이메일</label><div class="regrow"><input id="gateEmail" type="email" required autocomplete="email" placeholder="you@example.com"><button type="submit" class="attb" id="gateBtn">로그인 링크 받기</button></div></form></details>
+<p class="gmsg" id="gateMsg" aria-live="polite"></p>
+<p class="gsm">처음 로그인하면 자동으로 가입돼요. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>
+</section>
+<div class="acct pt-sch pt-pay" id="acct" hidden><span id="acctMail"></span><button type="button" id="acctOut">로그아웃</button></div>
 <section class="att sch" id="sch">
 <div class="atth"><div><h2>내 체험단 일정</h2><p>선정된 체험단의 방문일과 리뷰 마감일을 적어 두세요. 이 폰에만 저장돼요.</p></div>
 <button type="button" class="attb" id="schAdd">+ 일정 추가</button></div>
@@ -203,16 +228,29 @@ body[data-tab="sites"] .pt-att,body[data-tab="sites"] .pt-sch,body[data-tab="att
 <label>종류<select id="sfT"><option>방문</option><option>배송</option><option>기자단</option></select></label>
 <label>방문·수령일<input id="sfV" type="date"></label>
 <label>리뷰 마감일<input id="sfD" type="date"></label>
+<label>분야<select id="sfC"><option>맛집·카페</option><option>뷰티·미용</option><option>숙박·여행</option><option>생활·리빙</option><option>식품</option><option>패션·잡화</option><option>육아·키즈</option><option>반려동물</option><option>디지털·가전</option><option>기타</option></select></label>
+<label>협찬 금액(원)<input id="sfA" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 50000"></label>
+<label>원고료(원)<input id="sfP" type="number" inputmode="numeric" min="0" step="1000" placeholder="없으면 비워 두세요"></label>
 <label class="wide">메모<input id="sfM" maxlength="120" placeholder="예: 2인 메뉴 제공, 사진 15장"></label>
 <div class="wide schbt"><button type="submit" class="attb">저장</button><button type="button" id="sfX">취소</button></div>
 <datalist id="schSites"></datalist>
 </form>
 <div class="schnav"><button type="button" id="schPrev" aria-label="이전 달">‹</button><b id="schYm"></b><button type="button" id="schNext" aria-label="다음 달">›</button></div>
 <div class="cal scal" id="schCal"></div>
-<p class="schlg"><i class="dv"></i>방문·수령 <i class="dd"></i>리뷰 마감</p>
+<p class="schlg"><i class="dv"></i>방문·수령 <i class="dd"></i>✍ 리뷰 마감</p>
 <div class="schh"><h3 class="ah" id="schLt">다가오는 일정</h3><button type="button" id="schAll" hidden>전체 보기</button></div>
 <div id="schList"></div>
 <div class="schio"><button type="button" id="schExp">백업 파일 저장</button><label class="schimp">백업 불러오기<input type="file" id="schImp" accept=".json,application/json" hidden></label></div>
+</section>
+<section class="att pay" id="pay">
+<div class="schnav"><button type="button" id="payPrev" aria-label="이전 달">‹</button><b id="payYm"></b><button type="button" id="payNext" aria-label="다음 달">›</button></div>
+<div class="pyt"><p>이번 달 합계</p><strong id="payTot">0원</strong><small id="paySub"></small></div>
+<div class="pyab"><div class="pya"><span>🎁 협찬 금액</span><b id="payA">0원</b><small id="payAn"></small></div><div class="pya pyp"><span>✍ 원고료</span><b id="payP">0원</b><small id="payPn"></small></div></div>
+<div class="pys"><div><b id="payRate">-</b><span>마감 준수율</span></div><div><b id="payAvg">-</b><span>건당 평균</span></div><div><b id="payIng">-</b><span>진행 중 가치</span></div></div>
+<div class="pysh"><button type="button" class="attb" id="payShare">📸 이번 달 결산 이미지로 공유</button>
+<div class="pyo"><label><input type="checkbox" id="payShowAmt" checked> 금액 보이기</label><label><input type="checkbox" id="payInc" checked> 원고료 포함</label></div></div>
+<div class="pyc"><div class="pych"><h3 class="ah">분야별</h3><div class="pyseg"><button type="button" id="payM" aria-pressed="true"></button><button type="button" id="payY" aria-pressed="false"></button></div></div><div id="payCats"></div></div>
+<p class="pyn">리뷰 완료로 체크한 일정이 완료한 달에 정산돼요. 금액은 '내 일정'에서 일정을 추가하거나 수정할 때 적어요.</p>
 </section>
 <div class="filters">
 <div class="row" id="catRow"><em>분야</em></div>
@@ -238,6 +276,7 @@ const S=[
 {id:"x56",n:"네이버 브랜드커넥트",u:"https://brandconnect.naver.com/",c:["제품","뷰티","맛집","여행"],ch:["블로그"],d:"네이버 공식 체험·협찬. 접속 후 '캠페인 제휴' 메뉴에서 모집 중인 체험단을 볼 수 있어요. 네이버 인플루언서 승인이 필요해요.",e:false,ty:"site"},
 {id:"revu",n:"레뷰",u:"https://www.revu.net",c:["맛집","뷰티","제품","여행"],ch:["블로그","인스타","유튜브"],d:"국내 대표 체험단 플랫폼. 캠페인 수가 많고 분야가 넓어요.",e:false},
 {id:"reviewnote",n:"리뷰노트",u:"https://www.reviewnote.co.kr",c:["맛집","제품","뷰티"],ch:["블로그","인스타"],d:"캠페인이 매우 많고 선정 확률이 괜찮은 편. 앱도 있어요.",e:true},
+{id:"x79",n:"체험인",u:"https://cheheomin.com/",c:["맛집","뷰티","제품","여행"],ch:["블로그","인스타","SNS 없이"],ns:"구매형(구매평) 캠페인이 있어요",d:"방문형·배송형·구매형·페이백·기자단 캠페인을 모집해요. 분야가 넓어요.",e:false,ty:"site"},
 {id:"gangnam",n:"강남맛집",u:"https://xn--939au0g4vj8sq.net",c:["맛집"],ch:["블로그"],d:"방문형 맛집 체험단 위주. 전국 지역 캠페인이 꾸준히 올라와요.",e:true},
 {id:"dinnerq",n:"디너의여왕",u:"https://dinnerqueen.net",c:["맛집"],ch:["블로그","인스타"],d:"인기 맛집 체험단. 경쟁이 센 편이라 덜 붐비는 캠페인을 노려보세요.",e:false},
 {id:"tqueen",n:"택배의여왕",u:"https://tqueens.net",c:["제품"],ch:["블로그","인스타"],d:"디너의여왕 자매 사이트. 배송형 제품 체험단이라 지역 상관없어요.",e:true},
@@ -424,7 +463,8 @@ if(CP.link){const c=$("cp");c.hidden=false;c.innerHTML=`<span>${esc(CP.text||"�
 
 /* 내 체험단 일정 */
 {const SK=K+"-sch";let SC=[];try{SC=JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){}
-const ssave=()=>{try{localStorage.setItem(SK,JSON.stringify(SC))}catch(e){}};
+const ssave=()=>{try{localStorage.setItem(SK,JSON.stringify(SC))}catch(e){}if(window.__schPush)window.__schPush(SC)};
+window.__schGet=()=>SC;window.__schSet=a=>{SC=Array.isArray(a)?a:[];try{localStorage.setItem(SK,JSON.stringify(SC))}catch(e){}sdraw()};
 const td=()=>dk(new Date());let cur=new Date();cur.setDate(1);let sel=null,editId=null;
 $("schSites").innerHTML=S.map(x=>`<option value="${esc(x.n)}">`).join("");
 const fmt=k=>{if(!k)return"";const d=new Date(k+"T00:00:00");return `${d.getMonth()+1}/${d.getDate()}(${"일월화수목금토"[d.getDay()]})`};
@@ -432,9 +472,9 @@ const dd=k=>Math.round((new Date(k+"T00:00:00")-new Date(td()+"T00:00:00"))/864e
 const dlab=n=>n===0?"D-day":n>0?"D-"+n:"D+"+(-n);
 const next=x=>{const t=td();if(x.v&&x.v>=t&&!x.vd)return["v",x.v];if(x.d)return["d",x.d];return x.v?["v",x.v]:null};
 const form=$("schForm");
-const openF=x=>{form.hidden=false;editId=x?x.id:null;$("sfN").value=x?x.n:"";$("sfS").value=x?x.s:"";$("sfT").value=x?x.t:"방문";$("sfV").value=x?x.v:(sel||"");$("sfD").value=x?x.d:"";$("sfM").value=x?x.m:"";$("sfN").focus()};
+const openF=x=>{form.hidden=false;editId=x?x.id:null;$("sfN").value=x?x.n:"";$("sfS").value=x?x.s:"";$("sfT").value=x?x.t:"방문";$("sfV").value=x?x.v:(sel||"");$("sfD").value=x?x.d:"";$("sfM").value=x?x.m:"";$("sfC").value=x&&x.c?x.c:"맛집·카페";$("sfA").value=x&&x.a?x.a:"";$("sfP").value=x&&x.p?x.p:"";$("sfN").focus()};
 $("schAdd").onclick=()=>openF(null);$("sfX").onclick=()=>{form.hidden=true};
-form.onsubmit=e=>{e.preventDefault();const o={n:$("sfN").value.trim(),s:$("sfS").value.trim(),t:$("sfT").value,v:$("sfV").value,d:$("sfD").value,m:$("sfM").value.trim()};if(!o.n)return;
+form.onsubmit=e=>{e.preventDefault();const o={n:$("sfN").value.trim(),s:$("sfS").value.trim(),t:$("sfT").value,v:$("sfV").value,d:$("sfD").value,m:$("sfM").value.trim(),c:$("sfC").value,a:Math.max(0,+$("sfA").value||0),p:Math.max(0,+$("sfP").value||0)};if(!o.n)return;
 if(editId){Object.assign(SC.find(x=>x.id===editId),o)}else{SC.push({id:Date.now().toString(36),done:false,...o})}
 ssave();form.hidden=true;const k=o.v||o.d;if(k){const d=new Date(k+"T00:00:00");cur=new Date(d.getFullYear(),d.getMonth(),1)}sdraw()};
 $("schPrev").onclick=()=>{cur.setMonth(cur.getMonth()-1);sdraw()};$("schNext").onclick=()=>{cur.setMonth(cur.getMonth()+1);sdraw()};
@@ -445,23 +485,65 @@ let ev="";const add=(k,t)=>{ev+=`BEGIN:VEVENT\r\nUID:${x.id}-${t}@miso\r\nDTSTAM
 if(x.v)add(x.v,"v");if(x.d)add(x.d,"d");return "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//miso//chehum//KO\r\n"+ev+"END:VCALENDAR\r\n"};
 const dl=(txt,name,type)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 $("schList").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const x=SC.find(y=>y.id===b.dataset.id);if(!x)return;const a=b.dataset.a;
-if(a==="vd"){x.vd=!x.vd}else if(a==="done"){x.done=!x.done}else if(a==="edit"){openF(x);return}else if(a==="ics"){dl(ics(x),"체험단-"+x.n.slice(0,20)+".ics","text/calendar");return}else if(a==="del"){if(!b.dataset.c){b.dataset.c=1;b.textContent="한 번 더 누르면 삭제";return}SC=SC.filter(y=>y!==x)}
+if(a==="vd"){x.vd=!x.vd}else if(a==="done"){x.done=!x.done;if(x.done)x.doneAt=td();else delete x.doneAt}else if(a==="edit"){openF(x);return}else if(a==="ics"){dl(ics(x),"체험단-"+x.n.slice(0,20)+".ics","text/calendar");return}else if(a==="del"){if(!b.dataset.c){b.dataset.c=1;b.textContent="한 번 더 누르면 삭제";return}SC=SC.filter(y=>y!==x)}
 ssave();sdraw()};
 $("schExp").onclick=()=>dl(JSON.stringify(SC,null,1),"미소체험단-일정백업.json","application/json");
 $("schImp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const a=JSON.parse(t);if(Array.isArray(a)){const ids=new Set(SC.map(x=>x.id));a.forEach(x=>{if(x&&x.n&&!ids.has(x.id))SC.push(x)});ssave();sdraw()}}catch(err){}});e.target.value=""};
-const sdraw=()=>{const y=cur.getFullYear(),m=cur.getMonth(),t=td();$("schYm").textContent=`${y}년 ${m+1}월`;
-const mp={};SC.forEach(x=>{if(x.v)(mp[x.v]=mp[x.v]||new Set).add("v");if(x.d)(mp[x.d]=mp[x.d]||new Set).add("d")});
+const sdraw=()=>{if(window.__jd)window.__jd();const y=cur.getFullYear(),m=cur.getMonth(),t=td();$("schYm").textContent=`${y}년 ${m+1}월`;
+const mp={};SC.forEach(x=>{if(x.v)(mp[x.v]=mp[x.v]||[]).push({t:"v",x});if(x.d)(mp[x.d]=mp[x.d]||[]).push({t:"d",x})});
 const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
 let g=["일","월","화","수","목","금","토"].map(x=>`<i>${x}</i>`).join("")+"<span class=\"blank\"></span>".repeat(first);
-for(let d=1;d<=days;d++){const k=dk(new Date(y,m,d)),e=mp[k];g+=`<span data-k="${k}" role="button" tabindex="0" class="${k===t?"today":""}${k===sel?" sel":""}" aria-label="${m+1}월 ${d}일${e?" 일정 있음":""}">${d}${e?`<em>${e.has("v")?'<i class="dv"></i>':""}${e.has("d")?'<i class="dd"></i>':""}</em>`:""}</span>`}
+for(let d=1;d<=days;d++){const k=dk(new Date(y,m,d)),e=mp[k]||[];const ev=e.slice(0,2).map(o=>`<em class="ev ${o.t==="v"?"evv":"evd"}${o.x.done?" evx":""}">${o.t==="d"?"✍ ":""}${esc(o.x.n)}</em>`).join("")+(e.length>2?`<em class="evm">+${e.length-2}</em>`:"");g+=`<span data-k="${k}" role="button" tabindex="0" class="${k===t?"today":""}${k===sel?" sel":""}${e.length?" has":""}" aria-label="${m+1}월 ${d}일${e.length?" 일정 "+e.length+"개: "+esc(e.map(o=>o.x.n).join(", ")):""}"><u>${d}</u>${ev}</span>`}
 $("schCal").innerHTML=g;
 let L=sel?SC.filter(x=>x.v===sel||x.d===sel):SC.filter(x=>!x.done||(x.d||x.v||"")>=t);
 L=L.map(x=>({x,n:next(x)})).sort((a,b)=>(a.x.done-b.x.done)||((a.n?a.n[1]:"9")<(b.n?b.n[1]:"9")?-1:1));
 $("schLt").textContent=sel?`${fmt(sel)} 일정`:"다가오는 일정";$("schAll").hidden=!sel;
 $("schList").innerHTML=L.length?L.map(({x,n})=>{const di=x.d?dd(x.d):null;const lab=x.done?"완료":n?dlab(dd(n[1])):"-";const urg=!x.done&&n&&dd(n[1])<=2;
-return `<div class="sci${x.done?" done":""}"><div class="dday${urg?" urg":""}">${lab}<small style="display:block;font-weight:400;font-size:11px">${x.done?"":n?(n[0]==="v"?x.t:"마감"):""}</small></div><div class="bd"><b>${esc(x.n)}</b><small>${esc([x.s,x.t].filter(Boolean).join(" · "))}</small><small>${x.v?`${x.t==="배송"?"수령":"방문"} ${fmt(x.v)}${x.vd?" ✓":""}`:""}${x.v&&x.d?" · ":""}${x.d?`리뷰 마감 ${fmt(x.d)}`:""}</small>${x.m?`<small>${esc(x.m)}</small>`:""}
+return `<div class="sci${x.done?" done":""}"><div class="dday${urg?" urg":""}">${lab}<small style="display:block;font-weight:400;font-size:11px">${x.done?"":n?(n[0]==="v"?x.t:"마감"):""}</small></div><div class="bd"><b>${esc(x.n)}</b><small>${esc([x.s,x.t].filter(Boolean).join(" · "))}</small><small>${x.v?`${x.t==="배송"?"수령":"방문"} ${fmt(x.v)}${x.vd?" ✓":""}`:""}${x.v&&x.d?" · ":""}${x.d?`리뷰 마감 ${fmt(x.d)}`:""}</small>${x.a||x.p?`<small>💰 ${x.a?"협찬 "+(+x.a).toLocaleString()+"원":""}${x.a&&x.p?" · ":""}${x.p?"원고료 "+(+x.p).toLocaleString()+"원":""}</small>`:""}${x.m?`<small>${esc(x.m)}</small>`:""}
 <div class="ac">${x.v?`<button type="button" data-a="vd" data-id="${x.id}">${x.vd?"방문 취소":x.t==="배송"?"받았어요":"다녀왔어요"}</button>`:""}<button type="button" data-a="done" data-id="${x.id}">${x.done?"다시 진행":"리뷰 완료"}</button><button type="button" data-a="edit" data-id="${x.id}">수정</button><button type="button" data-a="ics" data-id="${x.id}">폰 캘린더에 추가</button><button type="button" data-a="del" data-id="${x.id}">삭제</button></div></div></div>`}).join(""):`<p class="schem">${sel?"이 날은 일정이 없어요. 위의 '+ 일정 추가'로 넣어 보세요.":"아직 일정이 없어요. 체험단에 선정되면 '+ 일정 추가'로 적어 두세요."}</p>`};
 sdraw()
+
+/* 협찬 정산 */
+{const CC={"맛집·카페":"#f08a5d","뷰티·미용":"#e0679b","숙박·여행":"#5b9bd5","생활·리빙":"#9c8f80","식품":"#e8b13a","패션·잡화":"#8a6cd1","육아·키즈":"#4fb39a","반려동물":"#c27a4a","디지털·가전":"#5c6f8a","기타":"#b0a0a8"};
+let pc=new Date();pc.setDate(1);let yr=false;
+const won=n=>Math.round(n).toLocaleString()+"원",man=n=>n>=10000?(Math.round(n/1000)/10).toString().replace(/\.0$/,"")+"만":n?Math.round(n).toLocaleString():"0";
+const ym=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+const when=x=>x.doneAt||x.d||x.v||"";
+const val=(x,inc)=>(+x.a||0)+(inc?(+x.p||0):0);
+const stat=(pre,inc)=>{const L=SC.filter(x=>x.done&&when(x).startsWith(pre));const a=L.reduce((s,x)=>s+(+x.a||0),0),p=L.reduce((s,x)=>s+(+x.p||0),0);
+const dl=L.filter(x=>x.d&&x.doneAt);const ok=dl.filter(x=>x.doneAt<=x.d).length;
+const cats={};L.forEach(x=>{const c=x.c||"기타";cats[c]=cats[c]||{n:0,v:0,a:0,p:0};cats[c].n++;cats[c].v+=val(x,inc);cats[c].a+=(+x.a||0);cats[c].p+=(+x.p||0)});
+return{L,a,p,tot:a+(inc?p:0),rate:dl.length?Math.round(ok/dl.length*100):null,cats}};
+const jd=()=>{const inc=$("payInc").checked,pre=ym(pc),y=pc.getFullYear(),m=pc.getMonth()+1;$("payYm").textContent=`${y}년 ${m}월`;
+const st=stat(pre,inc);$("payTot").textContent=won(st.tot);
+$("paySub").textContent=`${st.L.length}건 완료${inc?"":" · 원고료 제외"}`;$("payA").textContent=won(st.a);$("payP").textContent=won(st.p);$("payAn").textContent=`${st.L.filter(x=>+x.a).length}건`;$("payPn").textContent=`${st.L.filter(x=>+x.p).length}건`;
+$("payRate").textContent=st.rate==null?"-":st.rate+"%";$("payAvg").textContent=st.L.length?man(st.tot/st.L.length):"-";
+const ing=SC.filter(x=>!x.done).reduce((s,x)=>s+val(x,inc),0);$("payIng").textContent=man(ing);
+$("payM").textContent=`${m}월`;$("payY").textContent=`${y}년`;$("payM").setAttribute("aria-pressed",!yr);$("payY").setAttribute("aria-pressed",yr);
+const cs=yr?stat(String(y),inc).cats:st.cats;const E=Object.entries(cs).sort((a,b)=>b[1].v-a[1].v);const mx=Math.max(1,...E.map(e=>e[1].v));
+$("payCats").innerHTML=E.length?E.map(([c,o])=>`<div class="pyr"><i style="background:${CC[c]||"#b0a0a8"}"></i><b>${esc(c)}<small>${o.n}건</small></b><em>${won(o.v)}</em><div class="bar"><span style="width:${Math.max(2,o.a/mx*100)}%;background:${CC[c]||"#b0a0a8"}"></span>${inc&&o.p?`<span class="bp" style="width:${o.p/mx*100}%"></span>`:""}</div><small class="pysp">협찬 ${won(o.a)}${inc?` · 원고료 ${won(o.p)}`:""}</small></div>`).join(""):`<p class="pye">${yr?"올해":"이번 달"} 리뷰 완료한 협찬이 아직 없어요.</p>`};
+window.__jd=jd;
+$("payPrev").onclick=()=>{pc.setMonth(pc.getMonth()-1);jd()};$("payNext").onclick=()=>{pc.setMonth(pc.getMonth()+1);jd()};
+$("payM").onclick=()=>{yr=false;jd()};$("payY").onclick=()=>{yr=true;jd()};$("payInc").onchange=jd;
+$("payShare").onclick=async()=>{const inc=$("payInc").checked,show=$("payShowAmt").checked,st=stat(ym(pc),inc),y=pc.getFullYear(),m=pc.getMonth()+1;
+const W=1080,E=Object.entries(st.cats).sort((a,b)=>b[1].v-a[1].v),H=790+Math.max(1,E.length)*140;const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+const F=(w,sz)=>`${w} ${sz}px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif`;
+const rr=(x,y0,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y0,w,h,r);g.fillStyle=fill;g.fill()};
+const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#ffe3ec");gr.addColorStop(1,"#fff7fa");g.fillStyle=gr;g.fillRect(0,0,W,H);
+g.fillStyle="#d9577f";g.font=F(800,40);g.fillText("미소체험단",70,100);g.fillStyle="#3b2430";g.font=F(800,64);g.fillText(`${y}년 ${m}월 협찬 결산`,70,190);
+rr(60,240,W-120,265,36,"#fff");g.fillStyle="#8a6474";g.font=F(500,34);g.fillText(`이번 달 합계 · ${st.L.length}건`,110,310);
+g.fillStyle="#3b2430";g.font=F(900,88);g.fillText(show?won(st.tot):`${st.L.length}건`,110,415);
+g.fillStyle="#8a6474";g.font=F(500,32);g.fillText(show?`협찬 ${won(st.a)}${inc?` · 원고료 ${won(st.p)}`:""}`:`마감 준수율 ${st.rate==null?"-":st.rate+"%"}`,110,472);
+g.fillStyle="#3b2430";g.font=F(800,40);g.fillText("분야별",70,590);const mx=Math.max(1,...E.map(e=>e[1].v));
+if(!E.length){g.fillStyle="#8a6474";g.font=F(500,32);g.fillText("아직 리뷰 완료한 협찬이 없어요",70,660)}
+E.forEach(([k,o],i)=>{const y0=630+i*140,col=CC[k]||"#b0a0a8";g.fillStyle=col;g.beginPath();g.arc(86,y0+22,13,0,7);g.fill();g.fillStyle="#3b2430";g.font=F(800,38);g.fillText(k,120,y0+36);const kw=g.measureText(k).width;g.fillStyle="#8a6474";g.font=F(500,30);g.fillText(`${o.n}건`,132+kw,y0+36);
+if(show){g.fillStyle="#3b2430";g.font=F(800,38);g.textAlign="right";g.fillText(won(o.v),W-70,y0+36);g.textAlign="left"}
+rr(120,y0+60,W-190,14,7,"#fbe3ec");const bw=(W-190)*o.a/mx;rr(120,y0+60,Math.max(14,bw),14,7,col);if(inc&&o.p)rr(124+bw,y0+60,Math.max(14,(W-190)*o.p/mx),14,7,"#2e9e6a");if(show){g.fillStyle="#8a6474";g.font=F(500,28);g.fillText(`협찬 ${won(o.a)}${inc?` · 원고료 ${won(o.p)}`:""}`,120,y0+112)}});
+g.fillStyle="#b08a9a";g.font=F(500,26);g.fillText("vohes0809-debug.github.io/chehum-moa",70,H-50);
+const blob=await new Promise(r=>c.toBlob(r,"image/png"));const name=`미소체험단-${y}-${m}월-결산.png`;const file=new File([blob],name,{type:"image/png"});
+try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:`${y}년 ${m}월 협찬 결산`});return}}catch(e){if(e&&e.name==="AbortError")return}
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+jd()}
 /* 마감 임박 팝업 */
 {const PK=K+"-pop";const due=SC.filter(x=>!x.done&&x.d&&dd(x.d)<=3).sort((a,b)=>a.d<b.d?-1:1);let seen="";try{seen=localStorage.getItem(PK)||""}catch(e){}
 const close=()=>{if($("popNo").checked){try{localStorage.setItem(PK,td())}catch(e){}}$("pop").hidden=true};
@@ -473,12 +555,43 @@ $("pop").addEventListener("click",e=>{if(e.target.id==="pop")close()});document.
 
 /* 상단 메뉴 */
 {const tag=(sel,c)=>document.querySelectorAll(sel).forEach(e=>e.classList.add(c));
-tag("#regForm,#regOut,.search,#resetDay,.filters,#cp,#count,#grid,.note","pt-sites");tag("#att","pt-att");tag("#sch","pt-sch");
-const TK=K+"-tab";const go=(t,scroll)=>{if(!["sites","att","sch"].includes(t))t="sites";document.body.dataset.tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));try{localStorage.setItem(TK,t)}catch(e){}if(scroll){const n=$("tabs");if(n.getBoundingClientRect().top<0||scroll===2)window.scrollTo({top:n.offsetTop,behavior:"smooth"})}};
+tag("#regForm,#regOut,.search,#resetDay,.filters,#cp,#count,#grid,.note","pt-sites");tag("#att","pt-att");tag("#sch","pt-sch");tag("#pay","pt-pay");
+const TK=K+"-tab";const go=(t,scroll)=>{if(!["sites","att","sch","pay"].includes(t))t="sites";document.body.dataset.tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));try{localStorage.setItem(TK,t)}catch(e){}if(scroll){const n=$("tabs");if(n.getBoundingClientRect().top<0||scroll===2)window.scrollTo({top:n.offsetTop,behavior:"smooth"})}};
 $("tabs").onclick=e=>{const b=e.target.closest("button[data-tab]");if(b)go(b.dataset.tab,1)};
-let t0=(location.hash||"").slice(1);if(!t0){try{t0=localStorage.getItem(TK)||"sites"}catch(e){t0="sites"}}go(t0)}
+let t0=(location.hash||"").slice(1);if(!["sites","att","sch","pay"].includes(t0)){try{t0=localStorage.getItem(TK)||"sites"}catch(e){t0="sites"}}go(t0)}
 draw();
 if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+
+<script type="module">
+/* 회원 로그인 (Supabase) — url/key를 넣으면 켜져요 */
+const SB={url:"https://tikkncduoxndcrxhloda.supabase.co",key:"sb_publishable_B_7AoStz1Tjz2dRRxVvmCg_Mhwzvx07"};
+const $=id=>document.getElementById(id);
+let mod=null;if(SB.url&&SB.key&&location.hostname.endsWith("github.io")){document.body.classList.add("needauth");$("gate").hidden=false;try{mod=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")}catch(e){document.body.classList.remove("needauth");$("gate").hidden=true}}
+if(mod){
+ const {createClient}=mod;
+ const sb=createClient(SB.url,SB.key);
+ let uid=null,timer=null,ready=false;
+ const save=async a=>(await sb.from("user_data").upsert({user_id:uid,sch:a,updated_at:new Date().toISOString()})).error;
+ const push=a=>{if(!uid||!ready)return;clearTimeout(timer);timer=setTimeout(()=>save(a),800)};
+ window.__schPush=push;
+ const merge=(loc,rem)=>{const m=new Map();(rem||[]).forEach(x=>x&&x.id&&m.set(x.id,x));(loc||[]).forEach(x=>{if(x&&x.id&&!m.has(x.id))m.set(x.id,x)});return[...m.values()]};
+ const on=async s=>{uid=s?s.user.id:null;document.body.classList.toggle("needauth",!uid);$("gate").hidden=!!uid;$("acct").hidden=!uid;
+  if(!uid){ready=false;return}
+  $("acctMail").textContent=s.user.email||"";
+  const {data,error}=await sb.from("user_data").select("sch").eq("user_id",uid).maybeSingle();
+  if(error)return;
+  const all=merge(window.__schGet?window.__schGet():[],data&&data.sch);ready=true;if(window.__schSet)window.__schSet(all);push(all)};
+ const {data:{session}}=await sb.auth.getSession();on(session);
+ sb.auth.onAuthStateChange((_e,s)=>on(s));
+ $("gateForm").onsubmit=async e=>{e.preventDefault();const em=$("gateEmail").value.trim();if(!em)return;$("gateBtn").disabled=true;$("gateMsg").textContent="보내는 중이에요…";
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+  $("gateBtn").disabled=false;$("gateMsg").textContent=error?"메일을 못 보냈어요. 잠시 뒤 다시 해 주세요.":"메일을 보냈어요! 메일함에서 로그인 링크를 눌러 주세요.";};
+ $("gateG").onclick=async()=>{$("gateMsg").textContent="구글로 이동하는 중이에요…";const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)$("gateMsg").textContent="구글 로그인을 열지 못했어요. 잠시 뒤 다시 해 주세요."};
+ $("acctOut").onclick=async()=>{clearTimeout(timer);
+  if(!ready||await save(window.__schGet?window.__schGet():[])){$("acctMail").textContent="기록을 서버에 저장하지 못해 로그아웃을 멈췄어요. 새로고침한 뒤 다시 해 주세요.";return}
+  await sb.auth.signOut();try{localStorage.removeItem("chehum-v1-sch")}catch(e){}if(window.__schSet)window.__schSet([])};
 }
 </script>
 </body>
