@@ -571,13 +571,15 @@ const $=id=>document.getElementById(id);
 let mod=null;if(SB.url&&SB.key&&location.hostname.endsWith("github.io")){document.body.classList.add("needauth");$("gate").hidden=false;try{mod=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")}catch(e){document.body.classList.remove("needauth");$("gate").hidden=true}}
 if(mod){
  const {createClient}=mod;
+ /* 로그인 실패로 돌아온 경우: 이유를 알리고, 서버 쪽 문제면 이 기기 기록은 로그인 없이 쓰게 둬요 */
+ const back=new URLSearchParams(location.hash.slice(1)||location.search),fail=back.get("error"),down=fail==="server_error";
  const sb=createClient(SB.url,SB.key);
  let uid=null,timer=null,ready=false;
  const save=async a=>(await sb.from("user_data").upsert({user_id:uid,sch:a,updated_at:new Date().toISOString()})).error;
  const push=a=>{if(!uid||!ready)return;clearTimeout(timer);timer=setTimeout(()=>save(a),800)};
  window.__schPush=push;
  const merge=(loc,rem)=>{const m=new Map();(rem||[]).forEach(x=>x&&x.id&&m.set(x.id,x));(loc||[]).forEach(x=>{if(x&&x.id&&!m.has(x.id))m.set(x.id,x)});return[...m.values()]};
- const on=async s=>{uid=s?s.user.id:null;document.body.classList.toggle("needauth",!uid);$("gate").hidden=!!uid;$("acct").hidden=!uid;
+ const on=async s=>{uid=s?s.user.id:null;document.body.classList.toggle("needauth",!uid&&!down);$("gate").hidden=!!uid;$("acct").hidden=!uid;
   if(!uid){ready=false;return}
   $("acctMail").textContent=s.user.email||"";
   const {data,error}=await sb.from("user_data").select("sch").eq("user_id",uid).maybeSingle();
@@ -585,6 +587,7 @@ if(mod){
   const all=merge(window.__schGet?window.__schGet():[],data&&data.sch);ready=true;if(window.__schSet)window.__schSet(all);push(all)};
  const {data:{session}}=await sb.auth.getSession();on(session);
  sb.auth.onAuthStateChange((_e,s)=>on(s));
+ if(fail)$("gateMsg").textContent=down?"구글 로그인에 문제가 있어 로그인하지 못했어요. 고칠 때까지 아래 일정·정산은 로그인 없이 쓸 수 있고, 기록은 이 기기에만 저장돼요.":"로그인이 취소됐어요. 다시 눌러 주세요.";
  $("gateForm").onsubmit=async e=>{e.preventDefault();const em=$("gateEmail").value.trim();if(!em)return;$("gateBtn").disabled=true;$("gateMsg").textContent="보내는 중이에요…";
   const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
   $("gateBtn").disabled=false;$("gateMsg").textContent=error?"메일을 못 보냈어요. 잠시 뒤 다시 해 주세요.":"메일을 보냈어요! 메일함에서 로그인 링크를 눌러 주세요.";};
